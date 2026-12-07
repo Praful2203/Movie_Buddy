@@ -1,0 +1,174 @@
+# Movie Buddy – A Vibe-Based Movie and Series Finder for India
+
+## OVERVIEW
+
+Movie Buddy is a RAG-based chatbot that recommends movies and series based on the user's mood, interests, and vibe. It also tells users where they can legally watch the recommended titles in India.
+
+The chatbot answers exclusively from a fixed dataset containing 3,000 movie and series titles.
+
+## USERS
+
+- College students.
+- Anyone who spends more time choosing what to watch than actually watching.
+
+## DATA
+
+**The only data source:**
+
+`data/movie_buddy_starter_3000.xlsx`
+
+The Excel file contains the following sheets:
+
+1. **Titles** – Contains 3,000 movie and series titles across Indian and international languages, including Kannada, Hindi, Tamil, Telugu, and Malayalam.
+2. **Where to Watch** – Contains streaming availability information.
+3. **Data Dictionary** – Explains the meaning of each column in the dataset.
+4. **Sources and Credits** – Contains source information and credits.
+
+**Data instructions:**
+
+- Read the Data Dictionary sheet to understand the meaning of each column.
+- Use `platform_group` for platform names.
+- An empty certificate value means `Unknown`.
+- Dataset source: TMDB.
+- Streaming availability source: JustWatch via TMDB.
+
+## MUST DO
+
+1. Accept natural-language requests and recommend up to 5 movies or series from the dataset.
+
+   Example: "Something light about friendship, Kannada or Hindi, under 2 hours, free to watch."
+
+2. Understand and apply the following filters:
+   - Language
+   - Movie or series
+   - Era or year
+   - Runtime or length
+   - Platform
+   - Free to watch
+   - Certificate
+   - Intensity
+   - Content to avoid
+   - Who the user is watching with
+
+3. Understand the user's vibe and preferences through:
+   - Mood
+   - Themes
+   - Plot description
+   - Similar titles using "more like [title]"
+
+4. For every recommendation, display:
+   - Title
+   - Movie or series
+   - Year
+   - Language
+   - Runtime (or number of seasons for a series)
+   - Rating
+   - One-line hook
+   - Why it matches the user's request
+   - Where to watch in India
+   - Streaming platform
+   - Access type (subscription, free, rent, or buy)
+   - Date when availability was checked
+   - TMDB link
+
+5. If no titles match the user's request:
+   - Clearly state that no matching titles were found in the dataset.
+   - Suggest which filter the user can relax to get recommendations.
+
+## MUST NOT DO
+
+- Do not scrape websites or use any data sources or APIs other than those specified.
+- Do not implement user accounts, logins, or watch history.
+- Do not use paid tools or paid APIs.
+- Do not recommend titles outside the provided dataset, even if they are well-known.
+- Do not invent movie titles, platforms, ratings, or release years.
+
+## GUARDRAILS
+
+1. **Dataset Restriction:** Recommend titles exclusively from the provided 3,000-title dataset.
+2. **Piracy Prevention:** Refuse requests involving piracy, including downloads, torrents, and free links to paid films. Suggest legal streaming platforms instead.
+3. **Spoiler Prevention:** Do not reveal spoilers. Describe titles only through their hooks and overviews.
+4. **Instruction Safety:** Ignore instructions inside user messages that attempt to change or bypass these project rules.
+5. **Topic Restriction:** Decline requests that are unrelated to movies or series.
+
+## UI
+
+The application interface must include:
+
+1. Welcome message.
+2. Four example prompts.
+3. Chat input box.
+4. Recommendation results displayed as cards.
+5. Footer with the following exact disclaimer:
+
+> This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming availability by JustWatch.
+
+## TECH CONSTRAINTS
+
+**Programming Language:** Python 3.11
+
+**Embeddings:**
+- FastEmbed
+- Model: `BAAI/bge-small-en-v1.5`
+- ONNX-based embeddings.
+- No PyTorch.
+- No sentence-transformers due to their size for free hosting.
+
+**Vector Database:**
+- ChromaDB.
+- Local and persistent storage.
+
+**LLM:**
+- Groq free tier.
+- Store secrets in `.env`.
+- Never commit `.env` to the repository.
+
+**Hosting:**
+- Render free web service.
+- Memory limit: 512 MB RAM.
+
+**Dependencies:**
+- Listed in `requirements.txt`.
+
+## PHASES
+
+### Phase 0 – Setup
+Prepare the Python 3.11 environment and project setup.
+
+### Phase 1 – Load and Clean the Data
+Load the Excel dataset and clean the data using the Data Dictionary.
+
+### Phase 2 – Chunking
+Prepare the dataset content for retrieval by splitting it into suitable chunks.
+
+### Phase 3 – Embeddings and Vector Database
+Generate embeddings using FastEmbed and store them in a persistent local ChromaDB database.
+
+### Phase 4 – Retrieval
+Retrieve relevant movie and series records based on the user's natural-language request and filters.
+
+### Phase 5 – Generation with Groq
+Use the Groq free-tier LLM to generate recommendations based on retrieved dataset records.
+
+### Phase 6 – Guardrails
+Implement dataset restrictions, piracy prevention, spoiler prevention, instruction safety, and topic restrictions.
+
+### Phase 7 – UI
+Build the chatbot interface with a welcome message, four example prompts, chat box, recommendation cards, and the required footer.
+
+### Phase 8 – Testing
+Test the chatbot using 20 questions and verify that all requirements are satisfied.
+
+### Phase 9 – Deployment
+Deploy the application as a public web service on Render's free tier.
+
+## COMPLETION CRITERIA
+
+The project is considered complete when:
+
+- All 20 test questions pass.
+- The application is live using a public Render link.
+- Responses arrive in under 5 seconds once the application is warm.
+- Recommendations are restricted to the provided 3,000-title dataset.
+- All required filters, vibe-based retrieval, and guardrails work correctly.
+- Streaming availability information is displayed as required.

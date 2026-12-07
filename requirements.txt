@@ -1,0 +1,8 @@
+fastembed
+huggingface-hub<1.0,>=0.20
+chromadb
+groq
+openpyxl
+python-dotenv
+fastapi
+uvicorn
